@@ -90,6 +90,15 @@
                 "name": "Lab7",
                 "resourceId": "/Lab7"
             }
+        },
+        {
+            "name": "FinalProject",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "FinalProject",
+                "resourceId": "/FinalProject"
+            }
         }
     ]
 }
