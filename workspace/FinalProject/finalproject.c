@@ -943,9 +943,9 @@ __interrupt void SWI_isr(void) {
     //     turn = -turnSatXYControl;
     // }
     if (Thres1_L[0] == 0.0) {
-        turn = 0.1;
+        turn = 0.2;
         Vref = 0.0;
-    } else {
+    } else if (Thres1_L[0] > 30) {
         turn = Kpcam * (160 - Thres1_L[2]);
         Vref = 0.0;
     }
@@ -1016,33 +1016,33 @@ __interrupt void SWI_isr(void) {
 
         break;        
     case 15:
-        if (right_wall_follow_state == 0) {
-            turn = KpWallFollow * (RightDesired - RightDistance);
-            Vref = RightWallFollow_VelRight;
-            if (FrontDistance < RightWallFollow_Threshold1) {
-                right_wall_follow_state = 1;
-            }
-        } else if (right_wall_follow_state == 1) {
-            turn = KpFrontwall * (1400 - FrontDistance);
-            Vref = RightWallFollow_VelFront;
-            if (FrontDistance > RightWallFollow_Threshold2) {
-                right_wall_follow_state = 0;
-            }
-        }
-        if (turn > turnSatWallfollow) {
-            turn = turnSatWallfollow;
-        }
-        if (turn < -turnSatWallfollow) {
-            turn = -turnSatWallfollow;
-        }
+        // if (right_wall_follow_state == 0) {
+        //     turn = KpWallFollow * (RightDesired - RightDistance);
+        //     Vref = RightWallFollow_VelRight;
+        //     if (FrontDistance < RightWallFollow_Threshold1) {
+        //         right_wall_follow_state = 1;
+        //     }
+        // } else if (right_wall_follow_state == 1) {
+        //     turn = KpFrontwall * (1400 - FrontDistance);
+        //     Vref = RightWallFollow_VelFront;
+        //     if (FrontDistance > RightWallFollow_Threshold2) {
+        //         right_wall_follow_state = 0;
+        //     }
+        // }
+        // if (turn > turnSatWallfollow) {
+        //     turn = turnSatWallfollow;
+        // }
+        // if (turn < -turnSatWallfollow) {
+        //     turn = -turnSatWallfollow;
+        // }
 
-        RightWallFollowtime++;
+        // RightWallFollowtime++;
 
-        // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
-        if ( (RightWallFollowtime > 5000/4) && (FrontDistance > 700) ) {
-            RobotState = 5;
-            checkfronttally = 0;
-        }
+        // // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
+        // if ( (RightWallFollowtime > 5000/4) && (FrontDistance > 700) ) {
+        //     RobotState = 5;
+        //     checkfronttally = 0;
+        // }
 
         break;
     case 20:
