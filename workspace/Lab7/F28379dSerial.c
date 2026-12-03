@@ -635,14 +635,15 @@ __interrupt void TXDINT_data_sent(void)
     PieCtrlRegs.PIEACK.all = PIEACK_GROUP8;
 }
 
+extern float turnrate;
+extern float segbot_ref_speed;
+//This function is called each time a char is recieved over UARTA.
 //for SerialA
 #ifdef _FLASH
 #pragma CODE_SECTION(RXAINT_recv_ready, ".TI.ramfunc");
 #endif
-__interrupt void RXAINT_recv_ready(void)
-{
+__interrupt void RXAINT_recv_ready(void) {
     RXAdata = SciaRegs.SCIRXBUF.all;
-
     /* SCI PE or FE error */
     if (RXAdata & 0xC000) {
         SciaRegs.SCICTL1.bit.SWRESET = 0;
@@ -651,13 +652,25 @@ __interrupt void RXAINT_recv_ready(void)
         SciaRegs.SCIFFRX.bit.RXFIFORESET = 1;
     } else {
         RXAdata = RXAdata & 0x00FF;
-
-        numRXA ++;
+        numRXA++;
+        if (RXAdata == 'a') { // Left
+            turnrate = turnrate + 0.05;
+        } else if (RXAdata == 'f') { // Right
+            turnrate = turnrate - 0.05;
+        } else if (RXAdata == 's') { // Speed Up
+            segbot_ref_speed = segbot_ref_speed + 0.1;
+        } else if (RXAdata == 'd') { // Slow down
+            segbot_ref_speed = segbot_ref_speed - 0.1;
+        } else if (RXAdata == 'w') { // forward
+            segbot_ref_speed = 0.2;
+            turnrate = 0.0;
+        } else if (RXAdata == 'x') { // stop
+            segbot_ref_speed = 0.0;
+            turnrate = 0.0;
+        }
     }
-
     SciaRegs.SCIFFRX.bit.RXFFINTCLR = 1;
     PieCtrlRegs.PIEACK.all = PIEACK_GROUP9;
-
 }
 
 //for SerialB

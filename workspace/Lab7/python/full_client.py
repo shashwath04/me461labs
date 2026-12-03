@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 import matplotlib.animation as animation
 
-HOST = '192.168.1.58'
+HOST = '192.168.1.52'
 PORT = 10001
 
 class FloatClientApp:

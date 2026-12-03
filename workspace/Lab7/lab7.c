@@ -4,6 +4,8 @@
 //  TITLE:  Lab6 Starter
 // #############################################################################
 
+// Comments have the following initials next to them: (SQZM)
+
 // Included Files
 #include <stdio.h>
 #include <stdlib.h>
@@ -49,53 +51,55 @@ float ubal = 0.0;
 float LeftWheelPrev = 0;
 float RightWheelPrev = 0;
 
+// Left and Right wheel speed in radians/second for previous sample (SQZM)
 float velLeftPrev = 0;
 float velRightPrev = 0;
 
+// Left and Right wheel speed in radians/second (SQZM)
 float velLeft = 0;
 float velRight = 0;
 
-float gyro_rate_prev = 0;
-float gyro_rate = 0;
-float gyro_value_prev = 0;
+float gyro_rate_prev = 0; // derivative of the tilt rate from previous sample (tilt angular acceleration) (SQZM)
+float gyro_rate = 0; // current derivative of the tilt rate of the robot (SQZM)
+float gyro_value_prev = 0; // tilt rate from previous sample (SQZM)
 
-float WhlDiff = 0;
-float WhlDiff_1 = 0;
-float vel_WhlDiff = 0;
-float vel_WhlDiff_1 = 0;
-float turnref = 0;
-float turnrefPrev = 0;
-float errorDiff = 0;
-float errorDiffPrev = 0;
-float intDiff = 0;
-float intDiffPrev = 0;
-float turnrate = 0;
-float turnratePrev = 0;
+float WhlDiff = 0; // Represents the current difference between the right and left wheel's angle (SQZM)
+float WhlDiff_1 = 0;  // Represents the difference between the right and left wheel's angle from the previous sample (SQZM)
+float vel_WhlDiff = 0; // Represents the difference between right and left wheel's angular velocity, obtained through transfer function (SQZM)
+float vel_WhlDiff_1 = 0; // Represents the difference between right and left wheel's angular velocity from the previous sample (SQZM)
+float turnref = 0; // Represents the what angle you command the robot to turn to (SQZM)
+float turnrefPrev = 0; // Represents the angle that the robot was commanded to turn to (from the previous sample) (SQZM)
+float errorDiff = 0; // Represents the error between turn ref and WhlDiff (SQZM)
+float errorDiffPrev = 0; // Represents the error between turn ref and WhlDiff from the previous sample (SQZM)
+float intDiff = 0; // Represents the current integral of errorDiff (SQZM)
+float intDiffPrev = 0; // Represents the integral of errorDiff from the previous sample (SQZM)
+float turnrate = 0; // Represents the rate at which you want the robot to turn at (SQZM)
+float turnratePrev = 0; // Represents the rate at which the robot was turned at from the previous sample (SQZM)
 float averagewheelvelocity=0.0;
 float segbot_ref_speed=0.0;
-float espeed=0.0;
-float Kpspeed=0.35;
-float Kispeed=1.5;
-float IK_espeed=0.0;
-float ForwardBackwardCommand=0.0;
-float IK_espeed_1=0.0;
-float espeed_1=0.0;
+float espeed=0.0; // Represents the error in the speed of the Segbot (SQZM)
+float Kpspeed=0.35; // Used for PI control of driving the Segbot (SQZM)
+float Kispeed=1.5; // Used for PI control of driving the Segbot (SQZM)
+float IK_espeed=0.0;  // Represents the current integral of espeed (SQZM)
+float ForwardBackwardCommand=0.0; // Represents the control command for driving the Segbot (SQZM)
+float IK_espeed_1=0.0;  // Represents the  integral of espeed from the previous sample (SQZM)
+float espeed_1=0.0; // Represents the error in the speed of the Segbot from the previous sample (SQZM)
 
 
-// Needed global Variables
+// Global Variables for the Kalman filter (SQZM)
 float accelx_offset = 0;
 float accely_offset = 0;
 float accelz_offset = 0;
 float gyrox_offset = 0;
 float gyroy_offset = 0;
 float gyroz_offset = 0;
-float accelzBalancePoint = -.76;
+float accelzBalancePoint = -.76; // This value was tuned in order for the robot to drift less (SQZM)
 int16 IMU_data[9];
 uint16_t temp = 0;
 int16_t doneCal = 0;
 float tilt_value = 0;
 float tilt_array[4] = {0, 0, 0, 0};
-float gyro_value = 0;
+float gyro_value = 0; // This is the tilt rate of the robot (SQZM)
 float gyro_array[4] = {0, 0, 0, 0};
 float LeftWheel = 0;
 float RightWheel = 0;
@@ -834,43 +838,83 @@ __interrupt void SWI_isr(void) {
     LeftWheel = -1.0 * readEncLeft();
     RightWheel = readEncRight();
 
+
+
+
+
+
+    // The Left and Right Wheel velocities was calculated with the following: LeftWheel(s) * Transfer Function = velLeft(s), the right wheel velocity was determined using the same approach except with the RightWheel variable instead (SQZM)
+    // Here transfer function is (100z - 100) / (z-0.6) (SQZM)
+    // Where z is the current sample (SQZM)
+
     velLeft = 100.0 * (LeftWheel - LeftWheelPrev) + 0.6 * velLeftPrev;
     velRight = 100.0 * (RightWheel - RightWheelPrev) + 0.6 * velRightPrev;
 
+    
+    // The gyo_rate (derivative of tilt rate --> tilt 'acceleration') was calculated with the following: gyro_value(s) * Transfer Function = gyro_rate(s), the right wheel velocity was determined using the same approach except with the RightWheel variable instead (SQZM)
+    // Here transfer function is (100z - 100) / (z-0.6) (SQZM)
+    // Where z is the current sample (SQZM)
     gyro_rate = 100.0 * (gyro_value - gyro_value_prev) + 0.6 * gyro_rate_prev;
 
+    // Full state feedback control equation given in lab manual (SQZM)
     ubal = -k1 * tilt_value - k2 * gyro_value - k3 * (velLeft + velRight) / 2.0 - k4 * gyro_rate;
 
     WhlDiff = (RightWheel - LeftWheel);
 
+    // Integral of turnrate using the Trapezoidal Rule (SQZM)
+    // Here turnref is the angle you command the robot to turn to, and turnrefPrev is the angle that the robot was commanded to turn to (from the previous sample) (SQZM)
     turnref = turnrefPrev + 0.004 * (turnrate + turnratePrev) / 2.0;
 
+    // The vel_WhlDiff (difference in angular velocity between the right and left wheels) was calculated with the following: velWhlDiff(s) * Transfer Function = WhlDiff(s) (SQZM)
+    // Here the transfer function is (166.667z - 166.67)/(z - 0.333) (SQZM)
+    // Again, where z is the current sample (SQZM)
     vel_WhlDiff = 166.667 * (WhlDiff - WhlDiff_1) + 0.333 * vel_WhlDiff_1;
+
     errorDiff = turnref - WhlDiff;
+
+    // Integral of errorDiff using the Trapezoidal Rule (SQZM)
+    // Here intDiff is the current integral of errorDiff, and intDiffPrev is the integral of errorDiff from the previous sample (SQZM)
     intDiff = intDiffPrev + 0.004 * (errorDiff + errorDiffPrev) / 2.0;
 
     turn = Kp * errorDiff + Ki * intDiff - Kd * vel_WhlDiff;
+    
 
+    // This if statement checks whether the absolute value of turn is greater than 4 and if it is intDiff is set to 95% of the old intDiff (SQZM)
+    // We also saturate turn to be between -4 and 4 using the second line inside the if-statement (SQZM)
+    // fabs(turn) / turn gives you the sign as well as what fraction of the turn variable is of the saturation value of 4 (SQZM)
     if (fabs(turn) > 4.0) {
         intDiff = intDiffPrev * 0.95;
         turn = 4.0 * (fabs(turn) / turn);
     }
     
+    // Feedback for speed control of Segbot (SQZM)
     espeed=(segbot_ref_speed-(velLeft+velRight)/2.0);
+
+    // Integral of espeed using the Trapezoidal Rule (SQZM)
+    // Here IK_espeed is the current integral of espeed, and IK_espeed_1 is the intergral of espeed from the previous sample (SQZM) 
     IK_espeed=IK_espeed_1+0.002*(espeed+espeed_1);
+
+    // PI Control of driving the Segbot (SQZM)
     ForwardBackwardCommand = Kpspeed*espeed + Kispeed*IK_espeed;
 
+    
+    // This if statement checks whether the absolute value of ForwardBackwardCommand is greater than 4 and if it is IK_espeed is set to 95% of the old IK_espeed_1 (SQZM)
+    // We also saturate ForwardBackwardCommand to be between -4 and 4 using the second line inside the if-statement (SQZM)
+    // fabs(ForwardBackwardCommand) / ForwardBackwardCommand gives you the sign as well as what fraction of the ForwardBackwardCommand variable is of the saturation value of 4 (SQZM)
     if (fabs(ForwardBackwardCommand) > 4.0) {
         IK_espeed = IK_espeed_1 * 0.95;
         ForwardBackwardCommand = 4.0 * (fabs(ForwardBackwardCommand) / ForwardBackwardCommand);
     }
 
-    
+    // Final equations for calculating the control commands for the left and right motors (SQZM)
     uLeft = 0.5 * ubal - turn-ForwardBackwardCommand;
     uRight = 0.5 * ubal + turn-ForwardBackwardCommand;
 
     setEPWM2A(uRight);
     setEPWM2B(uLeft);
+
+    // Saving currents values to all of the 'old' variables (SQZM)
+
     espeed_1=espeed;
     IK_espeed_1=IK_espeed;
     errorDiffPrev = errorDiff;
@@ -890,6 +934,88 @@ __interrupt void SWI_isr(void) {
     turnratePrev = turnrate;
     turnrefPrev = turnref;
 
+    numSWIcalls++;
+
+    DINT;
+
+
+    // st52_qiyuanx3:Robot pose calculation
+
+    // st52_qiyuanx3: tranform from angle to distance
+    distanceLeft = LeftWheel / 16.34;
+    distanceRight = RightWheel / 16.34;
+    posright_k = distanceRight;
+    posleft_k = distanceLeft;
+
+    // st52_qiyuanx3: velocity calculation
+    vLeftk = (posleft_k - posleft_k1) / 0.004;
+    vRightk = (posright_k - posright_k1) / 0.004;
+    posleft_k1 = posleft_k;
+    posright_k1 = posright_k;
+
+    // st52_qiyuanx3: wheels angle 1 timestep back
+    theta_left_prev = theta_left;
+    theta_right_prev = theta_right;
+
+    // st52_qiyuanx3: wheel angles
+    theta_left = LeftWheel;
+    theta_right = RightWheel;
+
+    // st52_qiyuanx3: wheel angular velocity
+    theta_dot_right = (theta_right - theta_right_prev) / 0.004;
+    theta_dot_left = (theta_left - theta_left_prev) / 0.004;
+
+    // st52_qiyuanx3: average angle and angular velocity
+    theta_dot_avg = 0.5 * (theta_dot_right + theta_dot_left);
+    theta_avg = 0.5 * (theta_left + theta_right);
+
+    // st52_qiyuanx3: robot pose angle
+    bearing = (wheel / width) * (theta_right - theta_left);
+
+    // st52_qiyuanx3: previous x,y velocity
+    x_dot_prev = x_dot;
+    y_dot_prev = y_dot;
+
+    // st52_qiyuanx3: x,y velocity
+    x_dot = wheel * theta_dot_avg * cosf(bearing);
+    y_dot = wheel * theta_dot_avg * sinf(bearing);
+
+    // st52_qiyuanx3: x,y position
+    x = x + (x_dot + x_dot_prev) / 2.0 * 0.004;
+    y = y + (y_dot + y_dot_prev) / 2.0 * 0.004;
+
+    // st52_qiyuanx3: communication with python
+    if (NewPYData == 1) {
+        NewPYData = 0;
+        segbot_ref_speed = fromPYvalues[0];
+        turnrate = fromPYvalues[1];
+        printPY3 = fromPYvalues[2];
+        printPY4 = fromPYvalues[3];
+        printPY5 = fromPYvalues[4];
+        printPY6 = fromPYvalues[5];
+        printPY7 = fromPYvalues[6];
+        printPY8 = fromPYvalues[7];
+    }
+    if ((numSWIcalls % 13) == 0) { // 4*13 = 52ms
+        DataToPython.floatData[0] = x;
+        DataToPython.floatData[1] = y;
+        DataToPython.floatData[2] = bearing;
+        DataToPython.floatData[3] = 2.0 * ((float)numSWIcalls) * .001; // Next 5 are up to you.
+        DataToPython.floatData[4] = 3.0 * ((float)numSWIcalls) * .001; // Here I am just sending
+        DataToPython.floatData[5] = (float)numSWIcalls;                // something to check
+        DataToPython.floatData[6] = (float)numSWIcalls * 4.0;
+        DataToPython.floatData[7] = (float)numSWIcalls * 5.0;
+        PYsenddata[0] = '*'; // header for PYdata
+        PYsenddata[1] = '$';
+        for (int i = 0; i < PYNUM_TOFROM_FLOATS * 4; i++) {
+            if (i % 2 == 0) {
+                PYsenddata[i + 2] = DataToPython.rawData[i / 2] & 0xFF;
+            } else {
+                PYsenddata[i + 2] = (DataToPython.rawData[i / 2] >> 8) & 0xFF;
+            }
+        }
+        serial_sendSCID(&SerialD, PYsenddata, 4 * PYNUM_TOFROM_FLOATS + 2);
+    }
     numSWIcalls++;
 
     DINT;

@@ -99,6 +99,15 @@
                 "name": "FinalProject",
                 "resourceId": "/FinalProject"
             }
+        },
+        {
+            "name": "LAB6starter",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "LAB6starter",
+                "resourceId": "/LAB6starter"
+            }
         }
     ]
 }
