@@ -35,8 +35,8 @@ __interrupt void cpu_timer1_isr(void);
 __interrupt void cpu_timer2_isr(void);
 __interrupt void SWI_isr(void);
 __interrupt void SPIB_isr(void);
-__interrupt void ADCA_ISR (void);
-__interrupt void ADCD_ISR (void);
+__interrupt void ADCA_ISR(void);
+__interrupt void ADCD_ISR(void);
 
 int16_t adcd0result = 0;
 int16_t adcd1result = 0;
@@ -151,7 +151,7 @@ float K_i = 25.0;
 float Kpcam = 0.001;
 
 float Rwh = (0.119 / 2); // meters
-float Wr = 0.173; // meters
+float Wr = 0.173;        // meters
 float PhiR = 0;
 float dotThetaAvg = 0;
 float dotxRk = 0;
@@ -208,17 +208,17 @@ float yaw = 0;
 float yaw_1 = 0;
 float yawrate_1 = 0;
 
-extern uint16_t NewCAMDataThreshold1;  // Flag new data
+extern uint16_t NewCAMDataThreshold1; // Flag new data
 extern float fromCAMvaluesThreshold1[CAMNUM_FROM_FLOATS];
-extern uint16_t NewCAMDataThreshold2;  // Flag new data
+extern uint16_t NewCAMDataThreshold2; // Flag new data
 extern float fromCAMvaluesThreshold2[CAMNUM_FROM_FLOATS];
-float Thres1_L[3]= {0,0,0};  //Area, Row, Column Largest
-float Thres1_M[3]= {0,0,0};  //Area, Row, Column Medium
-float Thres1_S[3]= {0,0,0};  //Area, Row, Column Small
+float Thres1_L[3] = {0, 0, 0}; // Area, Row, Column Largest
+float Thres1_M[3] = {0, 0, 0}; // Area, Row, Column Medium
+float Thres1_S[3] = {0, 0, 0}; // Area, Row, Column Small
 
-float Thres2_L[3]= {0,0,0};  //Area, Row, Column Largest
-float Thres2_M[3]= {0,0,0};  //Area, Row, Column Medium
-float Thres2_S[3]= {0,0,0};  //Area, Row, Column Small
+float Thres2_L[3] = {0, 0, 0}; // Area, Row, Column Largest
+float Thres2_M[3] = {0, 0, 0}; // Area, Row, Column Medium
+float Thres2_S[3] = {0, 0, 0}; // Area, Row, Column Small
 
 int16_t RobotState = 5;
 int32_t checkfronttally = 0;
@@ -265,7 +265,7 @@ void main(void) {
     InitGpio();
 
     SetME461Gpios();
-    
+
     // Initialize the CAN controller
     InitCANB();
 
@@ -406,25 +406,25 @@ void main(void) {
     AdcaRegs.ADCINTSEL1N2.bit.INT1E = 1;   // enable INT1 flag
     AdcaRegs.ADCINTFLGCLR.bit.ADCINT1 = 1; // make sure INT1 flag is cleared
 
-    //ADCB
-    // AdcbRegs.ADCSOC0CTL.bit.CHSEL = 4; //SOC0 will convert Channel you choose Does not have to be B0
-    // AdcbRegs.ADCSOC0CTL.bit.ACQPS = 99; //sample window is acqps + 1 SYSCLK cycles = 500ns
-    // AdcbRegs.ADCSOC0CTL.bit.TRIGSEL = 0x11; // EPWM7 ADCSOCA or another trigger you choose will trigger SOC0
-    // AdcbRegs.ADCINTSEL1N2.bit.INT1SEL = 0; //set to last SOC that is converted and it will set INT1 flag ADCB1
-    // AdcbRegs.ADCINTSEL1N2.bit.INT1E = 1; //enable INT1 flag, originally = 1 (need to set to 1 for non-DMA)
-    // AdcbRegs.ADCINTFLGCLR.bit.ADCINT1 = 1; //make sure INT1 flag is cleared
-    // AdcbRegs.ADCINTSEL1N2.bit.INT1CONT = 1;     // Interrupt pulses regardless of flag state
+    // ADCB
+    //  AdcbRegs.ADCSOC0CTL.bit.CHSEL = 4; //SOC0 will convert Channel you choose Does not have to be B0
+    //  AdcbRegs.ADCSOC0CTL.bit.ACQPS = 99; //sample window is acqps + 1 SYSCLK cycles = 500ns
+    //  AdcbRegs.ADCSOC0CTL.bit.TRIGSEL = 0x11; // EPWM7 ADCSOCA or another trigger you choose will trigger SOC0
+    //  AdcbRegs.ADCINTSEL1N2.bit.INT1SEL = 0; //set to last SOC that is converted and it will set INT1 flag ADCB1
+    //  AdcbRegs.ADCINTSEL1N2.bit.INT1E = 1; //enable INT1 flag, originally = 1 (need to set to 1 for non-DMA)
+    //  AdcbRegs.ADCINTFLGCLR.bit.ADCINT1 = 1; //make sure INT1 flag is cleared
+    //  AdcbRegs.ADCINTSEL1N2.bit.INT1CONT = 1;     // Interrupt pulses regardless of flag state
 
     // ADCD
-    AdcdRegs.ADCSOC0CTL.bit.CHSEL = 0; // set SOC0 to convert pin D0
-    AdcdRegs.ADCSOC0CTL.bit.ACQPS = 99; //sample window is acqps + 1 SYSCLK cycles = 500ns
+    AdcdRegs.ADCSOC0CTL.bit.CHSEL = 0;     // set SOC0 to convert pin D0
+    AdcdRegs.ADCSOC0CTL.bit.ACQPS = 99;    // sample window is acqps + 1 SYSCLK cycles = 500ns
     AdcdRegs.ADCSOC0CTL.bit.TRIGSEL = 0xD; // EPWM5 ADCSOCA will trigger SOC0
-    AdcdRegs.ADCSOC1CTL.bit.CHSEL = 1; //set SOC1 to convert pin D1
-    AdcdRegs.ADCSOC1CTL.bit.ACQPS = 99; //sample window is acqps + 1 SYSCLK cycles = 500ns
+    AdcdRegs.ADCSOC1CTL.bit.CHSEL = 1;     // set SOC1 to convert pin D1
+    AdcdRegs.ADCSOC1CTL.bit.ACQPS = 99;    // sample window is acqps + 1 SYSCLK cycles = 500ns
     AdcdRegs.ADCSOC1CTL.bit.TRIGSEL = 0xD; // EPWM5 ADCSOCA will trigger SOC1
-    AdcdRegs.ADCINTSEL1N2.bit.INT1SEL = 1; //set to SOC1, the last converted, and it will set INT1 flag ADCD1
-    AdcdRegs.ADCINTSEL1N2.bit.INT1E = 1; //enable INT1 flag
-    AdcdRegs.ADCINTFLGCLR.bit.ADCINT1 = 1; //make sure INT1 flag is cleared
+    AdcdRegs.ADCINTSEL1N2.bit.INT1SEL = 1; // set to SOC1, the last converted, and it will set INT1 flag ADCD1
+    AdcdRegs.ADCINTSEL1N2.bit.INT1E = 1;   // enable INT1 flag
+    AdcdRegs.ADCINTFLGCLR.bit.ADCINT1 = 1; // make sure INT1 flag is cleared
     EDIS;
 
     init_DACs();
@@ -442,12 +442,12 @@ void main(void) {
     IER |= M_INT13;
     IER |= M_INT14;
 
-    PieCtrlRegs.PIEIER1.bit.INTx1 = 1; // ADCA interrupt
-    PieCtrlRegs.PIEIER1.bit.INTx6 = 1; // Enable ADCD1
-    PieCtrlRegs.PIEIER1.bit.INTx7 = 1; // Enable TINT0  Timer 0
-    PieCtrlRegs.PIEIER12.bit.INTx9 = 1; // Enable SWI
-    PieCtrlRegs.PIEIER6.bit.INTx3 = 1; // SPiB    
-    PieCtrlRegs.PIEIER9.bit.INTx7 = 1; // Enable CANB
+    PieCtrlRegs.PIEIER1.bit.INTx1 = 1;          // ADCA interrupt
+    PieCtrlRegs.PIEIER1.bit.INTx6 = 1;          // Enable ADCD1
+    PieCtrlRegs.PIEIER1.bit.INTx7 = 1;          // Enable TINT0  Timer 0
+    PieCtrlRegs.PIEIER12.bit.INTx9 = 1;         // Enable SWI
+    PieCtrlRegs.PIEIER6.bit.INTx3 = 1;          // SPiB
+    PieCtrlRegs.PIEIER9.bit.INTx7 = 1;          // Enable CANB
     CanbRegs.CAN_GLB_INT_EN.bit.GLBINT0_EN = 1; // Enable the CAN interrupt signal
 
     init_serialSCIC(&SerialC, 115200);
@@ -463,29 +463,33 @@ void main(void) {
     while (1) {
         if (UARTPrint == 1) {
             if (ReadPushButtons() == 0x0) {
-                serial_printf(&SerialA, "Thres1: Area %.2f, Row %.2f, Column %.2f\r\n", Thres1_L[0],Thres1_L[1],Thres1_L[2]);
-                serial_printf(&SerialA, "Thres2: Area %.2f, Row %.2f, Column %.2f\r\n", Thres2_L[0],Thres2_L[1],Thres2_L[2]);
+                serial_printf(&SerialA, "Thres1: Area %.2f, Row %.2f, Column %.2f\r\n", Thres1_L[0], Thres1_L[1],
+                              Thres1_L[2]);
+                serial_printf(&SerialA, "Thres2: Area %.2f, Row %.2f, Column %.2f\r\n", Thres2_L[0], Thres2_L[1],
+                              Thres2_L[2]);
             } else if (ReadPushButtons() == 0x1) {
-                serial_printf(&SerialA,"%d, %d, %d    %d, %d,%d\n\r",accelx_raw,accely_raw,accelz_raw,gyrox_raw,gyroy_raw,gyroz_raw); 
-                serial_printf(&SerialA,"D1 %.3f D2 %.3f\n\r",RightDistance,FrontDistance);
-                serial_printf(&SerialA,"tilt %.3f gyro %.3f Left %.3f Right %.3f\n\r", tilt_value,gyro_value,LeftWheel,RightWheel);
-                serial_printf(&SerialA,"yaw for robot car %.3f\n\r", yaw);
+                serial_printf(&SerialA, "%d, %d, %d    %d, %d,%d\n\r", accelx_raw, accely_raw, accelz_raw, gyrox_raw,
+                              gyroy_raw, gyroz_raw);
+                serial_printf(&SerialA, "D1 %.3f D2 %.3f\n\r", RightDistance, FrontDistance);
+                serial_printf(&SerialA, "tilt %.3f gyro %.3f Left %.3f Right %.3f\n\r", tilt_value, gyro_value,
+                              LeftWheel, RightWheel);
+                serial_printf(&SerialA, "yaw for robot car %.3f\n\r", yaw);
             } else if (ReadPushButtons() == 0x2) {
-                serial_printf(&SerialA,"ADCA2: %.3f ADCA3: %.3f\n\r", joy0, joy1);    
-                serial_printf(&SerialA,"28027ADC1Value: %d, 28027ADC2Value: %d\n\r", dan28027adc1, dan28027adc2);
+                serial_printf(&SerialA, "ADCA2: %.3f ADCA3: %.3f\n\r", joy0, joy1);
+                serial_printf(&SerialA, "28027ADC1Value: %d, 28027ADC2Value: %d\n\r", dan28027adc1, dan28027adc2);
             } else if (ReadPushButtons() == 0x3) {
-                serial_printf(&SerialA,"PYReceive: %.3f %.3f %.3f %.3f %.3f %.3f %.3f %.3f\n\r", printPY1, printPY2, printPY3, printPY4, printPY5, printPY6, printPY7, printPY8);
-            // } else if (ReadPushButtons() == 0x4) {
+                serial_printf(&SerialA, "PYReceive: %.3f %.3f %.3f %.3f %.3f %.3f %.3f %.3f\n\r", printPY1, printPY2,
+                              printPY3, printPY4, printPY5, printPY6, printPY7, printPY8);
+                // } else if (ReadPushButtons() == 0x4) {
 
             } else if (ReadPushButtons() == 0x7) {
-                serial_printf(&SerialA,"Compass??????:%.3f mx:%.3f my:%.3f mz:%.3f\r\n",compass_angle,mx,my,mz);           
-            } else if (ReadPushButtons() == 0x8) {      
+                serial_printf(&SerialA, "Compass??????:%.3f mx:%.3f my:%.3f mz:%.3f\r\n", compass_angle, mx, my, mz);
+            } else if (ReadPushButtons() == 0x8) {
                 serial_printf(&SerialA, "D1 %ld D2 %ld\n\r", dis_1, dis_3);
                 serial_printf(&SerialA, " St1 %ld St2 %ld\n\r", measure_status_1, measure_status_3);
             }
             UARTPrint = 0;
         }
-
     }
 }
 
@@ -497,19 +501,19 @@ __interrupt void cpu_timer0_isr(void) {
         if (RobotState != pastRobotStateForLEDDisplay) {
             RobotStateLEDDisplayCount = 0;
         }
-        if (RobotStateLEDDisplayCount == 50) { //State Tens Digit on for .25s
-            displayLEDletter(RobotState/10);
+        if (RobotStateLEDDisplayCount == 50) { // State Tens Digit on for .25s
+            displayLEDletter(RobotState / 10);
         }
-        if (RobotStateLEDDisplayCount == 100) { //State Ones Digit on for .25s
-            displayLEDletter(RobotState%10);
+        if (RobotStateLEDDisplayCount == 100) { // State Ones Digit on for .25s
+            displayLEDletter(RobotState % 10);
         }
         if (RobotStateLEDDisplayCount >= 200) { // Repeat every second
             RobotStateLEDDisplayCount = 0;
         }
-        
+
         RobotStateLEDDisplayCount++;
     } else if (ReadPushButtons() == 0x1) {
-        SetLEDsAsBits(numRXB);  //figure out Camera TX issue??
+        SetLEDsAsBits(numRXB); // figure out Camera TX issue??
     } else {
         displayLEDletter(ReadPushButtons());
     }
@@ -532,11 +536,7 @@ __interrupt void cpu_timer1_isr(void) {
 }
 
 // cpu_timer2_isr CPU Timer2 ISR
-__interrupt void cpu_timer2_isr(void) {
-
-    numTimer2calls++;
-
-}
+__interrupt void cpu_timer2_isr(void) { numTimer2calls++; }
 
 int16_t spivalue1 = 0;
 int16_t spivalue2 = 0;
@@ -667,7 +667,7 @@ __interrupt void SPIB_isr(void) {
             GpioDataRegs.GPBTOGGLE.bit.GPIO34 = 1; // Always Block Red LED
             if (UARTPrint == 0) {
                 UARTPrint = 1; // Tell While loop to print
-            }            
+            }
         }
     } else if (CurrentChip == DAN28027) {
         DAN28027Garbage = SpibRegs.SPIRXBUF;
@@ -681,27 +681,27 @@ __interrupt void SPIB_isr(void) {
     PieCtrlRegs.PIEACK.all = PIEACK_GROUP6;
 }
 
-//adcd1 pie interrupt
-__interrupt void ADCD_ISR (void) {
-   adcd0result = AdcdResultRegs.ADCRESULT0;
-   adcd1result = AdcdResultRegs.ADCRESULT1;
+// adcd1 pie interrupt
+__interrupt void ADCD_ISR(void) {
+    adcd0result = AdcdResultRegs.ADCRESULT0;
+    adcd1result = AdcdResultRegs.ADCRESULT1;
 
-   // Here covert ADCIND0 to volts
-   adcd0volts = adcd0result*(3.0/4096.0);
-   adcd1volts = adcd1result*(3.0/4096.0);
+    // Here covert ADCIND0 to volts
+    adcd0volts = adcd0result * (3.0 / 4096.0);
+    adcd1volts = adcd1result * (3.0 / 4096.0);
 
-   // Here write voltages value to DACA
-   setDACA(adcd0volts);
+    // Here write voltages value to DACA
+    setDACA(adcd0volts);
 
-   numADCDcalls++;
-   AdcdRegs.ADCINTFLGCLR.bit.ADCINT1 = 1; //clear interrupt flag
-   PieCtrlRegs.PIEACK.all = PIEACK_GROUP1;
+    numADCDcalls++;
+    AdcdRegs.ADCINTFLGCLR.bit.ADCINT1 = 1; // clear interrupt flag
+    PieCtrlRegs.PIEACK.all = PIEACK_GROUP1;
 }
 
 void setupSpib(void) // Call this function in main() somewhere after the DINT; line of code.
 {
     int16_t temp = 0;
-    
+
     GPIO_SetupPinMux(9, GPIO_MUX_CPU1, 0);               // Set as GPIO9 and used as DAN28027 SS
     GPIO_SetupPinOptions(9, GPIO_OUTPUT, GPIO_PUSHPULL); // Make GPIO9 an Output Pin
     GpioDataRegs.GPASET.bit.GPIO9 = 1;                   // Initially Set GPIO9/SS High so DAN28027 is not selected
@@ -723,7 +723,7 @@ void setupSpib(void) // Call this function in main() somewhere after the DINT; l
     GpioCtrlRegs.GPCQSEL1.bit.GPIO65 = 3; // Set I/O pin to asynchronous mode recommended for SPI
     EDIS;
 
-    SpibRegs.SPICCR.bit.SPISWRESET = 0; // Put SPI in Reset
+    SpibRegs.SPICCR.bit.SPISWRESET = 0;   // Put SPI in Reset
     SpibRegs.SPICTL.bit.CLK_PHASE = 1;    // This happens to be the mode for both the DAN28027 and
     SpibRegs.SPICCR.bit.CLKPOLARITY = 0;  // The MPU-9250, Mode 01.
     SpibRegs.SPICTL.bit.MASTER_SLAVE = 1; // Set to SPI Master
@@ -734,17 +734,17 @@ void setupSpib(void) // Call this function in main() somewhere after the DINT; l
 
     SpibRegs.SPIBRR.bit.SPI_BIT_RATE = 49; // Set SCLK bit rate to 1 MHz so 1us period. SPI base clock is
     // 50MHZ. And this setting divides that base clock to create SCLK's period
-    SpibRegs.SPISTS.all = 0x0000; // Clear status flags just in case they are set for some reason
-    SpibRegs.SPIFFTX.bit.SPIRST = 1;     // Pull SPI FIFO out of reset, SPI FIFO can resume transmit or receive.
-    SpibRegs.SPIFFTX.bit.SPIFFENA = 1;   // Enable SPI FIFO enhancements
-    SpibRegs.SPIFFTX.bit.TXFIFO = 0;     // Write 0 to reset the FIFO pointer to zero, and hold in reset
-    SpibRegs.SPIFFTX.bit.TXFFINTCLR = 1; // Write 1 to clear SPIFFTX[TXFFINT] flag just in case it is set
+    SpibRegs.SPISTS.all = 0x0000;         // Clear status flags just in case they are set for some reason
+    SpibRegs.SPIFFTX.bit.SPIRST = 1;      // Pull SPI FIFO out of reset, SPI FIFO can resume transmit or receive.
+    SpibRegs.SPIFFTX.bit.SPIFFENA = 1;    // Enable SPI FIFO enhancements
+    SpibRegs.SPIFFTX.bit.TXFIFO = 0;      // Write 0 to reset the FIFO pointer to zero, and hold in reset
+    SpibRegs.SPIFFTX.bit.TXFFINTCLR = 1;  // Write 1 to clear SPIFFTX[TXFFINT] flag just in case it is set
     SpibRegs.SPIFFRX.bit.RXFIFORESET = 0; // Write 0 to reset the FIFO pointer to zero, and hold in reset
     SpibRegs.SPIFFRX.bit.RXFFOVFCLR = 1;  // Write 1 to clear SPIFFRX[RXFFOVF] just in case it is set
     SpibRegs.SPIFFRX.bit.RXFFINTCLR = 1;  // Write 1 to clear SPIFFRX[RXFFINT] flag just in case it is set
     SpibRegs.SPIFFRX.bit.RXFFIENA = 1;    // Enable the RX FIFO Interrupt. RXFFST >= RXFFIL
     SpibRegs.SPIFFCT.bit.TXDLY = 0;
-    SpibRegs.SPICCR.bit.SPISWRESET = 1; // Pull the SPI out of reset
+    SpibRegs.SPICCR.bit.SPISWRESET = 1;   // Pull the SPI out of reset
     SpibRegs.SPIFFTX.bit.TXFIFO = 1;      // Release transmit FIFO from reset.
     SpibRegs.SPIFFRX.bit.RXFIFORESET = 1; // Re-enable receive FIFO operation
     SpibRegs.SPICTL.bit.SPIINTENA = 1;    // Enables SPI interrupt. !! I don't think this is needed. Need to Test
@@ -886,7 +886,7 @@ void setupSpib(void) // Call this function in main() somewhere after the DINT; l
     GpioDataRegs.GPCSET.bit.GPIO66 = 1;
     temp = SpibRegs.SPIRXBUF;
     DELAY_US(50);
-    
+
     // Clear SPIB interrupt source just in case it was issued due to any of the above initializations.
     SpibRegs.SPIFFRX.bit.RXFFOVFCLR = 1; // Clear Overflow flag
     SpibRegs.SPIFFRX.bit.RXFFINTCLR = 1; // Clear Interrupt flag
@@ -914,7 +914,7 @@ __interrupt void SWI_isr(void) {
     // dotxRk = dotThetaAvg*cos(PhiR);
     // dotyRk = dotThetaAvg*sin(PhiR);
     dotxRk = dotThetaAvg * cos(yaw); // yaw imu integral of GyroZ
-    dotyRk = dotThetaAvg * sin(yaw); 
+    dotyRk = dotThetaAvg * sin(yaw);
     xRk = xRk_1 + (dotxRk + dotxRk_1) * 0.002;
     yRk = yRk_1 + (dotyRk + dotyRk_1) * 0.002;
 
@@ -956,12 +956,10 @@ __interrupt void SWI_isr(void) {
         turn = -turnSatXYControl;
     }
 
-
-
     // state machine
     switch (RobotState) {
-    case 5: //xy
-        // RobotState 5 is the xy following.
+    case 5: // xy
+            //  RobotState 5 is the xy following.
 
         // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
         // if (FrontDistance < 350) {
@@ -974,19 +972,18 @@ __interrupt void SWI_isr(void) {
         // } else {
         //     checkfronttally = 0;
         // }
-        if ((160 - Thres1_L[2]) < 5) {
-            Vref = 0.0;
+        if ((fabs(160 - Thres1_L[2]) < 5)) {
             checkfronttally++;
-            if (checkfronttally > 78) { // check if FrontDistance < 300mm for 312ms
+            if (checkfronttally > 78) {
                 RobotState = 10;
                 StateMachineDelayCount = 0;
-            } else {
-                checkfronttally = 0;
             }
-        } 
+        } else {
+            checkfronttally = 0;
+        }
 
         break;
-    case 10: //stop robot move RCservos to one position
+    case 10: // stop robot move RCservos to one position
         StateMachineDelayCount++;
         Vref = 0.0;
         turn = 0.0;
@@ -994,13 +991,13 @@ __interrupt void SWI_isr(void) {
         setEPWM8B_RCServo(-45.0);
 
         // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
-        if (StateMachineDelayCount > (2500/4)) { //delay for 2.5 seconds
+        if (StateMachineDelayCount > (2500 / 4)) { // delay for 2.5 seconds
             RobotState = 12;
             StateMachineDelayCount = 0;
         }
 
-        break;        
-    case 12: //stop robot move RCservos to position two
+        break;
+    case 12: // stop robot move RCservos to position two
         StateMachineDelayCount++;
         Vref = 0.0;
         turn = 0.0;
@@ -1008,13 +1005,13 @@ __interrupt void SWI_isr(void) {
         setEPWM8B_RCServo(15.0);
 
         // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
-        if (StateMachineDelayCount > (1500/4)) { //delay for 1.5 seconds
+        if (StateMachineDelayCount > (1500 / 4)) { // delay for 1.5 seconds
             RobotState = 15;
             RightWallFollowtime = 0;
             right_wall_follow_state = 1;
         }
 
-        break;        
+        break;
     case 15:
         // if (right_wall_follow_state == 0) {
         //     turn = KpWallFollow * (RightDesired - RightDistance);
@@ -1053,14 +1050,14 @@ __interrupt void SWI_isr(void) {
         // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
 
         break;
-    // case 25:
+        // case 25:
         // etc.
         // Vref = ?????
         // turn = ?????
 
         // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
 
-    //     break;        
+    //     break;
     default:
         // probably nothing here
 
@@ -1111,7 +1108,7 @@ __interrupt void SWI_isr(void) {
         Thres2_S[0] = fromCAMvaluesThreshold2[6];
         Thres2_S[1] = fromCAMvaluesThreshold2[7];
         Thres2_S[2] = fromCAMvaluesThreshold2[8];
-    }    
+    }
     if (NewPYData == 1) {
         NewPYData = 0;
         printPY1 = fromPYvalues[0];
@@ -1158,7 +1155,7 @@ __interrupt void SWI_isr(void) {
     LeftWheel_1 = LeftWheel;
     RightWheel_1 = RightWheel;
 
-    SpibRegs.SPIFFCT.bit.TXDLY = 16;  // Ask TA if you should use DAN28027 PWM
+    SpibRegs.SPIFFCT.bit.TXDLY = 16; // Ask TA if you should use DAN28027 PWM
     CurrentChip = DAN28027;
     SpibRegs.SPIFFRX.bit.RXFFIL = 3;
     GpioDataRegs.GPACLEAR.bit.GPIO9 = 1;
