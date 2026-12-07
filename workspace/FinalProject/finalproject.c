@@ -946,7 +946,7 @@ __interrupt void SWI_isr(void) {
         turn = 0.2;
         Vref = 0.0;
     } else if (Thres1_L[0] > 30) {
-        turn = Kpcam * (160 - Thres1_L[2]);
+        turn = Kpcam * (160 - Thres1_L[1]);
         Vref = 0.0;
     }
     if (turn > turnSatXYControl) {
@@ -972,7 +972,7 @@ __interrupt void SWI_isr(void) {
         // } else {
         //     checkfronttally = 0;
         // }
-        if ((fabs(160 - Thres1_L[2]) < 5)) {
+        if ((fabs(160 - Thres1_L[1]) < 5)) {
             checkfronttally++;
             if (checkfronttally > 78) {
                 RobotState = 10;

@@ -101,12 +101,21 @@
             }
         },
         {
-            "name": "LAB6starter",
+            "name": "Mapping_Project",
             "type": "ccs-debug",
             "request": "launch",
             "projectInfo": {
-                "name": "LAB6starter",
-                "resourceId": "/LAB6starter"
+                "name": "Mapping_Project",
+                "resourceId": "/Mapping_Project"
+            }
+        },
+        {
+            "name": "Mapping_Project_updated",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "Mapping_Project_updated",
+                "resourceId": "/Mapping_Project_updated"
             }
         }
     ]
