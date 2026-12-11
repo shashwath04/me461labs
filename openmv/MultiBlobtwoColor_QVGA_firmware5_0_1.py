@@ -5,6 +5,7 @@ csi0.reset()
 csi0.pixformat(csi.RGB565)
 csi0.framesize(csi.QVGA)
 csi0.snapshot(time=2000)
+#csi0.auto_gain(True)
 csi0.auto_gain(False, gain_db=11.4801)
 csi0.auto_whitebal(False)
 
@@ -43,8 +44,8 @@ while True:
     img = csi0.snapshot()
     #roi is Region of Interest  (x,y,w,h) x,y is 0,0 at the Left, Top corner.  x is columns
     # y is rows.  w = width is postive to the right, h = height is positive down.
-    # only pixels within the roi are processed.  So (0,60,160,60) only processes the bottom
-    # half of the 160X120 image.  You can change this to process more or less of the image
+    # only pixels within the roi are processed.  So (0,120,320,120) only processes the bottom
+    # half of the 320X240 image.  You can change this to process more or less of the image
     blobs1 = img.find_blobs([threshold1], roi=(0,120,320,120), pixels_threshold=5, area_threshold=20)
     blobs2 = img.find_blobs([threshold2], roi=(0,120,320,120), pixels_threshold=5, area_threshold=20)
 

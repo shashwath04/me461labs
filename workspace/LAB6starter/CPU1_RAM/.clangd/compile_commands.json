@@ -1,0 +1,97 @@
+[
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F28379dCAN.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F28379dSerial.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_Adc.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_CodeStartBranch.asm"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_CpuTimers.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_DefaultISR.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_EPwm.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_GlobalVariableDefs.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_Gpio.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_PieCtrl.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_PieVect.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_Spi.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_SysCtrl.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/F2837xD_usDelay.asm"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/LAB6starter_main.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/LEDPatterns.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/ME461Functions.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device/device.c"
+   },
+   {
+      "directory" : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/CPU1_RAM",
+      "command"   : "clang++ -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/common/include/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/device_support/f2837xd/headers/include/\" -I\"C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/device\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/driverlib/f2837xd/driverlib/\" -I\"C:/st52_qiyuanx3/me461labs/C2000Ware_26_01_00_00/libraries/dsp/FPU/c28/include/\" -I\"C:/ti/ccs2051/ccs/tools/compiler/ti-cgt-c2000_25.11.0.LTS/include\" -DDEBUG -D_DUAL_HEADERS -DCPU1 -D_LAUNCHXL_F28379D -xc",
+      "file"      : "C:/st52_qiyuanx3/me461labs/workspace/LAB6starter/user_xy.c"
+   }
+]

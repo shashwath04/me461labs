@@ -944,6 +944,7 @@ __interrupt void SWI_isr(void) {
     // if (turn < -turnSatXYControl) {
     //     turn = -turnSatXYControl;
     // }
+<<<<<<< HEAD
     // if (Thres1_L[0] == 0.0) {
     //     turn = 0.2;
     //     Vref = 0.0;
@@ -957,6 +958,21 @@ __interrupt void SWI_isr(void) {
     // if (turn < -turnSatXYControl) {
     //     turn = -turnSatXYControl;
     // }
+=======
+    if (Thres1_L[0] == 0.0) {
+        turn = 0.2;
+        Vref = 0.0;
+    } else if (Thres1_L[0] > 30) {
+        turn = Kpcam * (160 - Thres1_L[1]);
+        Vref = 0.0;
+    }
+    if (turn > turnSatXYControl) {
+        turn = turnSatXYControl;
+    }
+    if (turn < -turnSatXYControl) {
+        turn = -turnSatXYControl;
+    }
+>>>>>>> 2d1dced4cd0d01c6c5581ed06548bb920aafdbd0
 
     // state machine
     switch (RobotState) {
@@ -983,6 +999,22 @@ __interrupt void SWI_isr(void) {
         //     } else {
         //         checkfronttally = 0;
         //     }
+<<<<<<< HEAD
+=======
+        // } else {
+        //     checkfronttally = 0;
+        // }
+        if ((fabs(160 - Thres1_L[1]) < 5)) {
+            checkfronttally++;
+            if (checkfronttally > 78) {
+                RobotState = 10;
+                StateMachineDelayCount = 0;
+                //dist = R
+            }
+        } else {
+            checkfronttally = 0;
+        }
+>>>>>>> 2d1dced4cd0d01c6c5581ed06548bb920aafdbd0
 
         //     break;
 
@@ -1040,9 +1072,11 @@ __interrupt void SWI_isr(void) {
         StateMachineDelayCount++;
         Vref = 0.0;
         turn = 0.0;
-        setEPWM8A_RCServo(45.0);
-        setEPWM8B_RCServo(-45.0);
+        // setEPWM8A_RCServo(45.0);
+        // setEPWM8B_RCServo(-45.0);
+        // if (Thres1_L[0] == 0) {
 
+        // }
         // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
         if (StateMachineDelayCount > (2500 / 4)) { // delay for 2.5 seconds
             RobotState = 12;
