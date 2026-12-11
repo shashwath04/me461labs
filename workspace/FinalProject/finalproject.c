@@ -977,6 +977,7 @@ __interrupt void SWI_isr(void) {
             if (checkfronttally > 78) {
                 RobotState = 10;
                 StateMachineDelayCount = 0;
+                //dist = R
             }
         } else {
             checkfronttally = 0;
@@ -987,9 +988,11 @@ __interrupt void SWI_isr(void) {
         StateMachineDelayCount++;
         Vref = 0.0;
         turn = 0.0;
-        setEPWM8A_RCServo(45.0);
-        setEPWM8B_RCServo(-45.0);
+        // setEPWM8A_RCServo(45.0);
+        // setEPWM8B_RCServo(-45.0);
+        // if (Thres1_L[0] == 0) {
 
+        // }
         // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
         if (StateMachineDelayCount > (2500 / 4)) { // delay for 2.5 seconds
             RobotState = 12;

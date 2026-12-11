@@ -117,6 +117,15 @@
                 "name": "Mapping_Project_updated",
                 "resourceId": "/Mapping_Project_updated"
             }
+        },
+        {
+            "name": "IFFT_Trial",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "IFFT_Trial",
+                "resourceId": "/IFFT_Trial"
+            }
         }
     ]
 }
