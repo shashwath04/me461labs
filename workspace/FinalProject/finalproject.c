@@ -148,7 +148,9 @@ float eRight_K1 = 0;
 float K_p = 3.0;
 float K_i = 25.0;
 
+//camera detection additional parameters
 float Kpcam = 0.001;
+int16_t ballWasNearBottom = 0;
 
 float Rwh = (0.119 / 2); // meters
 float Wr = 0.173;        // meters
@@ -942,47 +944,98 @@ __interrupt void SWI_isr(void) {
     // if (turn < -turnSatXYControl) {
     //     turn = -turnSatXYControl;
     // }
-    if (Thres1_L[0] == 0.0) {
-        turn = 0.2;
-        Vref = 0.0;
-    } else if (Thres1_L[0] > 30) {
-        turn = Kpcam * (160 - Thres1_L[2]);
-        Vref = 0.0;
-    }
-    if (turn > turnSatXYControl) {
-        turn = turnSatXYControl;
-    }
-    if (turn < -turnSatXYControl) {
-        turn = -turnSatXYControl;
-    }
+    // if (Thres1_L[0] == 0.0) {
+    //     turn = 0.2;
+    //     Vref = 0.0;
+    // } else if (Thres1_L[0] > 5) {
+    //     turn = -Kpcam * (160 - Thres1_L[2]);
+    //     Vref = 0.0;
+    // }
+    // if (turn > turnSatXYControl) {
+    //     turn = turnSatXYControl;
+    // }
+    // if (turn < -turnSatXYControl) {
+    //     turn = -turnSatXYControl;
+    // }
 
     // state machine
     switch (RobotState) {
-    case 5: // xy
-            //  RobotState 5 is the xy following.
+        // case 5: // xy
+        //         //  RobotState 5 is the xy following.
 
-        // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
-        // if (FrontDistance < 350) {
-        //     Vref = 0.1;
-        //     checkfronttally++;
-        //     if (checkfronttally > 78) { // check if FrontDistance < 300mm for 312ms
-        //         RobotState = 10;
-        //         StateMachineDelayCount = 0;
+        //     // if statements deciding to stay in this state or go to another state the next call of SWI_isr()
+        //     // if (FrontDistance < 350) {
+        //     //     Vref = 0.1;
+        //     //     checkfronttally++;
+        //     //     if (checkfronttally > 78) { // check if FrontDistance < 300mm for 312ms
+        //     //         RobotState = 10;
+        //     //         StateMachineDelayCount = 0;
+        //     //     }
+        //     // } else {
+        //     //     checkfronttally = 0;
+        //     // }
+        //     if ((fabs(160 - Thres1_L[2]) < 5)) {
+        //         checkfronttally++;
+        //         if (checkfronttally > 78) {
+        //             RobotState = 10;
+        //             StateMachineDelayCount = 0;
+        //         }
+        //     } else {
+        //         checkfronttally = 0;
         //     }
-        // } else {
-        //     checkfronttally = 0;
-        // }
-        if ((fabs(160 - Thres1_L[2]) < 5)) {
-            checkfronttally++;
-            if (checkfronttally > 78) {
-                RobotState = 10;
-                StateMachineDelayCount = 0;
-            }
-        } else {
-            checkfronttally = 0;
-        }
 
+        //     break;
+
+    case 5: // Turn to align with the ball
+        Vref = 0.0;
+
+        if (Thres1_L[0] <= 5) {
+            turn = 0.2; // Search for the ball
+        } else {
+            turn = -Kpcam * (160 - Thres1_L[2]);
+
+            if (fabs(160 - Thres1_L[2]) < 5) {
+                turn = 0.0;
+                ballWasNearBottom = 0;
+                RobotState = 6;
+            }
+        }
         break;
+
+    case 6: // Move towards the ball
+        if (Thres1_L[0] > 5) {
+            Vref = 0.1;
+            turn = -Kpcam * (160 - Thres1_L[2]);
+
+            // Check if ball is near the bottom of the frame
+            ballWasNearBottom = (Thres1_L[1] >= 200);
+
+        } else if (ballWasNearBottom == 1) {
+            // Ball disappeared from the bottom
+            Vref = 0.1;
+            turn = 0.0;
+            StateMachineDelayCount = 1;
+            RobotState = 7;
+
+        } else {
+            // Lost the ball elsewhere, search again
+            Vref = 0.0;
+            turn = 0.0;
+            RobotState = 5;
+        }
+        break;
+
+    case 7: // Continue moving straight for 2 seconds
+        Vref = 0.1;
+        turn = 0.0;
+        StateMachineDelayCount++;
+
+        if (StateMachineDelayCount >= (2000 / 4)) {
+            RobotState = 10;
+            StateMachineDelayCount = 0;
+        }
+        break;
+
     case 10: // stop robot move RCservos to one position
         StateMachineDelayCount++;
         Vref = 0.0;
