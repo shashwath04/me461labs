@@ -19,12 +19,14 @@
 #include "song.h"
 #include "dsp.h"
 #include "fpu32/fpu_rfft.h"
+#include "fpu32/fpu_cfft.h"
 
 #define PI          3.1415926535897932384626433832795
 #define TWOPI       6.283185307179586476925286766559
 #define HALFPI      1.5707963267948966192313216916398
 // The Launchpad's CPU Frequency set to 200 you should not change this value
 #define LAUNCHPAD_CPU_FREQUENCY 200
+#define EPSILON 1e-12f
 
 // To Move FFT DMA code to your Robot or Homework Projects look for the !!!!!!! comments
 // For blocks of code to copy into your other project.  This will give you code to take
@@ -33,8 +35,9 @@
 //*****************************************************************************
 // the defines for FFT
 //*****************************************************************************
-#define RFFT_STAGES     10
+#define RFFT_STAGES     8
 #define RFFT_SIZE       (1 << RFFT_STAGES)
+#define RFFT_HALF_SIZE  (RFFT_SIZE / 2)
 
 //*****************************************************************************
 // the globals
@@ -51,9 +54,12 @@ int16_t maxpwrindex = 0;
 #ifdef __cplusplus
 #pragma DATA_SECTION("FFT_buffer_2")
 #else
-#pragma DATA_SECTION(test_output, "FFT_buffer_2")
+#pragma DATA_SECTION(X1, "FFT_buffer_2")
 #endif
-float test_output[RFFT_SIZE];
+float X1[RFFT_SIZE];
+
+#pragma DATA_SECTION(X2, "X2")
+float X2[RFFT_SIZE];
 
 #ifdef __cplusplus
 #pragma DATA_SECTION("FFT_buffer_1")
@@ -61,6 +67,9 @@ float test_output[RFFT_SIZE];
 #pragma DATA_SECTION(fft_input, "FFT_buffer_1")
 #endif
 float fft_input[RFFT_SIZE];
+
+#pragma DATA_SECTION(fft_input, "FFT_buffer1_mic2")
+float fft_input_2[RFFT_SIZE];
 
 #ifdef __cplusplus
 #pragma DATA_SECTION("FFT_buffer_2")
@@ -76,23 +85,25 @@ float RFFTF32Coef[RFFT_SIZE];
 #else
 #pragma DATA_SECTION(AdcPingBufRaw, "FFT_buffer_2")
 #endif
-uint16_t AdcPingBufRaw[RFFT_SIZE];
+uint32_t AdcPingBufRaw[RFFT_SIZE];
 
 #ifdef __cplusplus
 #pragma DATA_SECTION("FFT_buffer_2")
 #else
 #pragma DATA_SECTION(AdcPongBufRaw, "FFT_buffer_2")
 #endif
-uint16_t AdcPongBufRaw[RFFT_SIZE];
+uint32_t AdcPongBufRaw[RFFT_SIZE];
 
 
 //! \brief Object of the structure RFFT_F32_STRUCT
 //!
 RFFT_F32_STRUCT rfft;
+RFFT_F32_STRUCT rfft2;
 
 //! \brief Handle to the RFFT_F32_STRUCT object
 //!
 RFFT_F32_STRUCT_Handle hnd_rfft = &rfft;
+RFFT_F32_STRUCT_Handle hnd_rfft_2 = &rfft2;
 uint16_t pingFFT = 0;
 uint16_t pongFFT = 0;
 uint16_t pingpongFFT = 1;
@@ -117,6 +128,26 @@ extern uint32_t numRXA;
 uint16_t UARTPrint = 0;
 uint16_t LEDdisplaynum = 0;
 
+float original_signal[RFFT_SIZE];
+
+
+// st52: Here I am initializing the structure and handle for the IFFT similar to the struct and hnd for FFT:
+
+CFFT_F32_STRUCT ifft;
+CFFT_F32_STRUCT_Handle hnd_ifft = &ifft;
+
+// st52: Now, I am adding the buffers for the IFFT:
+
+#pragma DATA_ALIGN(ifft_input, 4 * RFFT_SIZE)
+float ifft_input[2 * RFFT_SIZE];
+
+float ifft_output[2 * RFFT_SIZE];
+float IFFTCoeff[2 * RFFT_SIZE]; // st52: apparently this is for the twiddle factor??? Idk what this means but we need it
+
+float reconstructed[RFFT_SIZE];
+
+void prepareIFFT(void);
+void compute_GCC_PHAT(float *X1, float *X2, float *gccOut);
 
 void main(void)
 {
@@ -379,7 +410,10 @@ void main(void)
     AdcbRegs.ADCSOC0CTL.bit.CHSEL = 4; //SOC0 will convert Channel you choose Does not have to be B0
     AdcbRegs.ADCSOC0CTL.bit.ACQPS = 99; //sample window is acqps + 1 SYSCLK cycles = 500ns
     AdcbRegs.ADCSOC0CTL.bit.TRIGSEL = 0x11; // EPWM7 ADCSOCA or another trigger you choose will trigger SOC0
-    AdcbRegs.ADCINTSEL1N2.bit.INT1SEL = 0; //set to last SOC that is converted and it will set INT1 flag ADCB1
+    AdcbRegs.ADCSOC1CTL.bit.CHSEL = 5; //SOC0 will convert Channel you choose Does not have to be B0
+    AdcbRegs.ADCSOC1CTL.bit.ACQPS = 99; //sample window is acqps + 1 SYSCLK cycles = 500ns
+    AdcbRegs.ADCSOC1CTL.bit.TRIGSEL = 0x11; // EPWM7 ADCSOCA or another trigger you choose will trigger SOC0
+    AdcbRegs.ADCINTSEL1N2.bit.INT1SEL = 1; //set to last SOC that is converted and it will set INT1 flag ADCB1
     AdcbRegs.ADCINTSEL1N2.bit.INT1E = 1; //enable INT1 flag, originally = 1 (need to set to 1 for non-DMA)
     AdcbRegs.ADCINTFLGCLR.bit.ADCINT1 = 1; //make sure INT1 flag is cleared
     AdcbRegs.ADCINTSEL1N2.bit.INT1CONT = 1;     // Interrupt pulses regardless of flag state
@@ -413,22 +447,44 @@ void main(void)
     // Clear input buffers:
     for(i=0; i < RFFT_SIZE; i++){
         fft_input[i] = 0.0f;
+        fft_input_2[i] = 0.0f;
     }
 
     for (i=0;i<RFFT_SIZE;i++) {
         fft_input[i] = sin(125*2*PI*i*samplePeriod)+2*sin(2400*2*PI*i*samplePeriod);
+        fft_input_2[i] = sin(125*2*PI*i*samplePeriod)+2*sin(2400*2*PI*i*samplePeriod);
     }
     hnd_rfft->FFTSize   = RFFT_SIZE;
     hnd_rfft->FFTStages = RFFT_STAGES;
     hnd_rfft->InBuf     = &fft_input[0];  //Input buffer
-    hnd_rfft->OutBuf    = &test_output[0];  //Output buffer
+    hnd_rfft->OutBuf    = &X1[0];  //Output buffer
     hnd_rfft->MagBuf    = &pwrSpec[0];  //Magnitude buffer
     
     hnd_rfft->CosSinBuf = &RFFTF32Coef[0];  //Twiddle factor buffer
     RFFT_f32_sincostable(hnd_rfft);         //Calculate twiddle factor
 
+
+    hnd_rfft_2->FFTSize   = RFFT_SIZE;
+    hnd_rfft_2->FFTStages = RFFT_STAGES;
+    hnd_rfft_2->InBuf     = &fft_input_2[0];  //Input buffer
+    hnd_rfft_2->OutBuf    = &X2[0];  //Output buffer
+    hnd_rfft_2->MagBuf    = &pwrSpec[0];  //Magnitude buffer
+    
+    hnd_rfft_2->CosSinBuf = &RFFTF32Coef[0];  //Twiddle factor buffer
+    RFFT_f32_sincostable(hnd_rfft_2);         //Calculate twiddle factor
+
+    hnd_ifft->FFTSize = RFFT_SIZE;
+    hnd_ifft->Stages = RFFT_STAGES;
+    hnd_ifft->InPtr = ifft_input;
+    hnd_ifft->OutPtr = ifft_output;
+    hnd_ifft->CoefPtr = IFFTCoeff;
+
+    CFFT_f32_sincostable(hnd_ifft);
+
+
     for (i=0; i < RFFT_SIZE; i++){
-          test_output[i] = 0;               //Clean up output buffer
+          X1[i] = 0;               //Clean up output buffer
+          X2[i] = 0;
     }
 
     for (i=0; i <= RFFT_SIZE/2; i++){
@@ -473,7 +529,7 @@ void main(void)
     while(1)
     {
         if (UARTPrint == 1 ) {
-            serial_printf(&SerialA, "Power: %.3f Frequency: %.0f \r\n", maxpwr, maxpwrindex*10000.0/1024.0);
+            serial_printf(&SerialA, "Power: %.3f Frequency: %.0f \r\n", maxpwr, maxpwrindex*10000.0/256.0);
             UARTPrint = 0;
         }
 		
@@ -484,24 +540,38 @@ void main(void)
                 // Raw ADC data
                 for(i=0; i<RFFT_SIZE; i++) {
                     //--- Read the ADC results:
-                    fft_input[i] = AdcPingBufRaw[i]*3.0/4095.0;  // ping data
+                    fft_input[i] = (AdcPingBufRaw[i]&0xFFFF)*3.0/4095.0;  // ping data
+                     fft_input_2[i] = ((AdcPingBufRaw[i]>>16)&0xFFFF)*3.0/4095.0;  // ping data
                 }
             } else if (pongFFT == 1) {
                 pongFFT = 0;
                 // Raw ADC data
                 for(i=0; i<RFFT_SIZE; i++) {
                     //--- Read the ADC result:
-                    fft_input[i] = AdcPongBufRaw[i]*3.0/4095.0;  // pong data
+                    fft_input[i] = (AdcPongBufRaw[i]&0xFFFF)*3.0/4095.0;  // pong data
+                    fft_input_2[i] = ((AdcPongBufRaw[i]>>16)&0xFFFF)*3.0/4095.0;  // pong data
                 }
+            }
+
+            for (i = 0; i < RFFT_SIZE; i++) {
+                original_signal[i] = fft_input[i];
             }
             
             RFFT_f32(hnd_rfft);
+            RFFT_f32(hnd_rfft_2);
+
+            prepareIFFT();
+            ICFFT_f32(hnd_ifft);
+
+            for (i = 0; i < RFFT_SIZE; i++) {
+                reconstructed[i] = ifft_output[2*i];
+            }
 
             #ifdef __TMS320C28XX_TMU__ //defined when --tmu_support=tmu0 in the project
                         // properties
                     RFFT_f32_mag_TMU0(hnd_rfft);            //Calculate magnitude
             #else
-                    RFFT_f32_mag(hnd_rfft);                 //Calculate magnitude
+                    RFFT_f32_mag(hnd_rfft_2);                 //Calculate magnitude
             #endif
 
             maxpwr = 0;
@@ -640,7 +710,7 @@ void InitDma(void)
     //---------------------------------------------------------------------
     //--- Configure DMA channel 1 to read the ADC results
     //---------------------------------------------------------------------
-    DmaRegs.CH1.MODE.all = 0x8901; //good
+    DmaRegs.CH1.MODE.all = 0xC901; //good
     // bit 15        1:      CHINTE, 0=interrupt disabled, 1=interrupt enabled
     // bit 14        0:      DATASIZE, 0=16-bit, 1=32-bit
     // bit 13-12     00:     reserved
@@ -665,13 +735,13 @@ void InitDma(void)
     DmaClaSrcSelRegs.DMACHSRCSELLOCK.bit.DMACHSRCSEL2 = 0;              // Write a 1 to lock (cannot be cleared once set)
 
 
-    DmaRegs.CH1.BURST_SIZE.bit.BURSTSIZE = 0;                           // 0 means 1 word per burst
+    DmaRegs.CH1.BURST_SIZE.bit.BURSTSIZE = 1;//0;                           // 0 means 1 word per burst
     DmaRegs.CH1.TRANSFER_SIZE = RFFT_SIZE-1;                          // RFFT_SIZE bursts per transfer
 
     DmaRegs.CH1.SRC_TRANSFER_STEP = 0;                                  // 0 means add 0 to pointer each burst in a transfer
     DmaRegs.CH1.SRC_ADDR_SHADOW = (Uint32)&AdcbResultRegs.ADCRESULT0;   // SRC start address
 
-    DmaRegs.CH1.DST_TRANSFER_STEP = 1;                                  // 1 = add 1 to pointer each burst in a transfer
+    DmaRegs.CH1.DST_TRANSFER_STEP = 2;//1;                                  // 1 = add 1 to pointer each burst in a transfer
     DmaRegs.CH1.DST_ADDR_SHADOW = (Uint32)AdcPingBufRaw;                    // DST start address Ping buffer
 
 
@@ -701,3 +771,29 @@ void InitDma(void)
 
 } // end InitDma()
 //!!!!!!!!!!!!!!!!!!!!!!  End of Block
+
+void prepareIFFT(void) {
+    int k;
+
+    ifft_input[0] = X1[0];
+    ifft_input[1] = 0.0f;
+
+    ifft_input[RFFT_SIZE] = X1[RFFT_SIZE/2];
+    ifft_input[RFFT_SIZE + 1] = 0.0f;
+
+    for (k = 1; k < RFFT_SIZE/2; k++) {
+        float real = X1[k];
+        float imag = X1[RFFT_SIZE - k];
+
+        ifft_input[2 * k] = real;
+        ifft_input[2 * k + 1] = imag;
+
+        ifft_input[2 * (RFFT_SIZE - k)] = real;
+        ifft_input[2 * (RFFT_SIZE - k) + 1] = -imag;
+    }
+
+}
+
+void compute_GCC_PHAT(float *X1, float *X2, float *gccOut) {
+    return;
+}

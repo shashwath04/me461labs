@@ -126,6 +126,15 @@
                 "name": "IFFT_Trial",
                 "resourceId": "/IFFT_Trial"
             }
+        },
+        {
+            "name": "fftDMAstarter",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "fftDMAstarter",
+                "resourceId": "/fftDMAstarter"
+            }
         }
     ]
 }

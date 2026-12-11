@@ -79,14 +79,14 @@ float RFFTF32Coef[RFFT_SIZE];
 #else
 #pragma DATA_SECTION(AdcPingBufRaw, "FFT_buffer_2")
 #endif
-uint16_t AdcPingBufRaw[RFFT_SIZE];
+uint32_t AdcPingBufRaw[RFFT_SIZE];
 
 #ifdef __cplusplus
 #pragma DATA_SECTION("FFT_buffer_2")
 #else
 #pragma DATA_SECTION(AdcPongBufRaw, "FFT_buffer_2")
 #endif
-uint16_t AdcPongBufRaw[RFFT_SIZE];
+uint32_t AdcPongBufRaw[RFFT_SIZE];
 
 
 //! \brief Object of the structure RFFT_F32_STRUCT
@@ -401,7 +401,10 @@ void main(void)
     AdcbRegs.ADCSOC0CTL.bit.CHSEL = 4; //SOC0 will convert Channel you choose Does not have to be B0
     AdcbRegs.ADCSOC0CTL.bit.ACQPS = 99; //sample window is acqps + 1 SYSCLK cycles = 500ns
     AdcbRegs.ADCSOC0CTL.bit.TRIGSEL = 0x11; // EPWM7 ADCSOCA or another trigger you choose will trigger SOC0
-    AdcbRegs.ADCINTSEL1N2.bit.INT1SEL = 0; //set to last SOC that is converted and it will set INT1 flag ADCB1
+    AdcbRegs.ADCSOC1CTL.bit.CHSEL = 5; //SOC0 will convert Channel you choose Does not have to be B0
+    AdcbRegs.ADCSOC1CTL.bit.ACQPS = 99; //sample window is acqps + 1 SYSCLK cycles = 500ns
+    AdcbRegs.ADCSOC1CTL.bit.TRIGSEL = 0x11; // EPWM7 ADCSOCA or another trigger you choose will trigger SOC0    
+    AdcbRegs.ADCINTSEL1N2.bit.INT1SEL = 1; //set to last SOC that is converted and it will set INT1 flag ADCB1
     AdcbRegs.ADCINTSEL1N2.bit.INT1E = 1; //enable INT1 flag, originally = 1 (need to set to 1 for non-DMA)
     AdcbRegs.ADCINTFLGCLR.bit.ADCINT1 = 1; //make sure INT1 flag is cleared
     AdcbRegs.ADCINTSEL1N2.bit.INT1CONT = 1;     // Interrupt pulses regardless of flag state
@@ -517,14 +520,14 @@ void main(void)
                 // Raw ADC data
                 for(i=0; i<RFFT_SIZE; i++) {
                     //--- Read the ADC results:
-                    fft_input[i] = AdcPingBufRaw[i]*3.0/4095.0;  // ping data
+                    fft_input[i] = (AdcPingBufRaw[i] & 0xFFFF)*3.0/4095.0;  // ping data
                 }
             } else if (pongFFT == 1) {
                 pongFFT = 0;
                 // Raw ADC data
                 for(i=0; i<RFFT_SIZE; i++) {
                     //--- Read the ADC result:
-                    fft_input[i] = AdcPongBufRaw[i]*3.0/4095.0;  // pong data
+                    fft_input[i] = (AdcPongBufRaw[i] & 0xFFFF)*3.0/4095.0;  // pong data
                 }
             }
 
@@ -690,9 +693,9 @@ void InitDma(void)
     //---------------------------------------------------------------------
     //--- Configure DMA channel 1 to read the ADC results
     //---------------------------------------------------------------------
-    DmaRegs.CH1.MODE.all = 0x8901; //good
+    DmaRegs.CH1.MODE.all = 0xC901; //good
     // bit 15        1:      CHINTE, 0=interrupt disabled, 1=interrupt enabled
-    // bit 14        0:      DATASIZE, 0=16-bit, 1=32-bit
+    // bit 14        1:      DATASIZE, 0=16-bit, 1=32-bit
     // bit 13-12     00:     reserved
     // bit 11        1:      CONTINUOUS, 0=stop, 1=re-init after transfer complete
     // bit 10        0:      ONESHOT, 0=one burst on trigger, 1=all bursts on trigger
