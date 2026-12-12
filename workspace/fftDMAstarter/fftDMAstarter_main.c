@@ -130,6 +130,13 @@ uint16_t LEDdisplaynum = 0;
 
 float original_signal[RFFT_SIZE];
 
+float mag = 0;
+float real = 0;
+float imag = 0;
+float a = 0;
+float b = 0;
+float c = 0;
+float d = 0;
 
 // st52: Here I am initializing the structure and handle for the IFFT similar to the struct and hnd for FFT:
 
@@ -560,7 +567,10 @@ void main(void)
             RFFT_f32(hnd_rfft);
             RFFT_f32(hnd_rfft_2);
 
-            prepareIFFT();
+            // prepareIFFT();
+
+            compute_GCC_PHAT(X1, X2, ifft_input);
+
             ICFFT_f32(hnd_ifft);
 
             for (i = 0; i < RFFT_SIZE; i++) {
@@ -795,5 +805,33 @@ void prepareIFFT(void) {
 }
 
 void compute_GCC_PHAT(float *X1, float *X2, float *gccOut) {
-    return;
+    int k;
+
+    gccOut[0] = 0.0f;
+    gccOut[1] = 0.0f;
+
+    gccOut[RFFT_SIZE] = 0.0f;
+    gccOut[RFFT_SIZE + 1] = 0.0f;
+
+    for (k = 1; k < RFFT_HALF_SIZE; k++) {
+        a = X1[k];
+        b = X1[RFFT_SIZE - k];
+
+        c = X2[k];
+        d = X2[RFFT_SIZE - k];
+
+        real = a*c + b*d;
+        imag = b*c - a*d;
+
+        mag = sqrtf(real*real + imag*imag);
+
+        real = real / (mag * EPSILON);
+        imag = imag / (mag * EPSILON);
+
+        gccOut[2*k] = real;
+        gccOut[2*k+1] = imag;
+
+        gccOut[2*(RFFT_SIZE-k)] = real;
+        gccOut[2*(RFFT_SIZE-k) + 1] = -imag;
+    }
 }
