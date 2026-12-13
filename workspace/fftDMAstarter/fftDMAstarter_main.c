@@ -39,7 +39,7 @@
 #define RFFT_SIZE       (1 << RFFT_STAGES)
 #define RFFT_HALF_SIZE  (RFFT_SIZE / 2)
 
-#define FS 10000.0f
+#define FS 20000.0f
 #define MIC_DISTANCE 0.08f
 #define SOUND_SPEED 343.0f
 #define MAX_LAG 3
@@ -402,7 +402,7 @@ void main(void)
     EPwm7Regs.TBPHS.bit.TBPHS = 0x0000; // Phase is 0
     EPwm7Regs.TBCTL.bit.PHSEN = 0; // Disable phase loading
     EPwm7Regs.TBCTL.bit.CLKDIV = 0; // divide by 1 50Mhz Clock
-    EPwm7Regs.TBPRD = 5000; // Set Period to 0.1ms sample. Input clock is 50MHz.
+    EPwm7Regs.TBPRD = 2500; // Set Period to 0.1ms sample. Input clock is 50MHz.
     EPwm7Regs.ETSEL.bit.SOCAEN = 1; // Enable SOC on A group
     // Notice here that we are not setting CMPA or CMPB because we are not using the PWM signal EPwm7Regs.ETSEL.bit.SOCAEN = 1; //enable SOCA
     EPwm7Regs.TBCTL.bit.CTRMODE = 0x00; //unfreeze, and enter up count mode
