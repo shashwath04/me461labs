@@ -39,6 +39,17 @@
 #define RFFT_SIZE       (1 << RFFT_STAGES)
 #define RFFT_HALF_SIZE  (RFFT_SIZE / 2)
 
+#define FS 10000.0f
+#define MIC_DISTANCE 0.08f
+#define SOUND_SPEED 343.0f
+#define MAX_LAG 3
+
+int bestLag = 0;
+float maxCorr = 0.0f;
+float timeDelay = 0.0f;
+float angle = 0.0f;
+float sinTheta = 0.0f;
+
 //*****************************************************************************
 // the globals
 //*****************************************************************************
@@ -68,7 +79,7 @@ float X2[RFFT_SIZE];
 #endif
 float fft_input[RFFT_SIZE];
 
-#pragma DATA_SECTION(fft_input, "FFT_buffer1_mic2")
+#pragma DATA_SECTION(fft_input_2, "FFT_buffer1_mic2")
 float fft_input_2[RFFT_SIZE];
 
 #ifdef __cplusplus
@@ -155,6 +166,7 @@ float reconstructed[RFFT_SIZE];
 
 void prepareIFFT(void);
 void compute_GCC_PHAT(float *X1, float *X2, float *gccOut);
+void computeAoA(void);
 
 void main(void)
 {
@@ -563,6 +575,11 @@ void main(void)
             for (i = 0; i < RFFT_SIZE; i++) {
                 original_signal[i] = fft_input[i];
             }
+
+            // for (i = 0; i < RFFT_SIZE; i++) {
+            //     fft_input_2[i] =fft_input[i];
+            // }
+
             
             RFFT_f32(hnd_rfft);
             RFFT_f32(hnd_rfft_2);
@@ -576,6 +593,8 @@ void main(void)
             for (i = 0; i < RFFT_SIZE; i++) {
                 reconstructed[i] = ifft_output[2*i];
             }
+
+            computeAoA();
 
             #ifdef __TMS320C28XX_TMU__ //defined when --tmu_support=tmu0 in the project
                         // properties
@@ -825,8 +844,8 @@ void compute_GCC_PHAT(float *X1, float *X2, float *gccOut) {
 
         mag = sqrtf(real*real + imag*imag);
 
-        real = real / (mag * EPSILON);
-        imag = imag / (mag * EPSILON);
+        real = real / (mag + EPSILON);
+        imag = imag / (mag + EPSILON);
 
         gccOut[2*k] = real;
         gccOut[2*k+1] = imag;
@@ -834,4 +853,33 @@ void compute_GCC_PHAT(float *X1, float *X2, float *gccOut) {
         gccOut[2*(RFFT_SIZE-k)] = real;
         gccOut[2*(RFFT_SIZE-k) + 1] = -imag;
     }
+}
+
+void computeAoA(void) {
+    int lag;
+    int index;
+
+    maxCorr = -1.0f;
+
+    for (lag = -MAX_LAG; lag <= MAX_LAG; lag++) {
+        index = (lag + RFFT_SIZE) % RFFT_SIZE;
+
+        if (reconstructed[index > maxCorr]) {
+            maxCorr = reconstructed[index];
+            bestLag = lag;
+        }
+    }
+
+    timeDelay = bestLag / FS;
+    sinTheta = SOUND_SPEED * timeDelay / MIC_DISTANCE;
+
+    if (sinTheta > 1.0f) {
+        sinTheta = 1.0f;
+    }
+    if (sinTheta < -1.0f) {
+        sinTheta = -1.0f;
+    }
+
+    angle = asinf(sinTheta) * 180.0f / PI;
+
 }
