@@ -862,13 +862,18 @@ void computeAoA(void) {
     
 
     maxCorr = -1.0f;
+    bestLag = 0;
 
     for (lag = -MAX_LAG; lag <= MAX_LAG; lag++) {
         index = (lag + RFFT_SIZE) % RFFT_SIZE;
 
         if (reconstructed[index] > maxCorr) {
             maxCorr = reconstructed[index];
-            bestLag = lag;
+            if (index >= RFFT_HALF_SIZE) {
+                bestLag = index - RFFT_SIZE;
+            } else {
+                bestLag = index;
+            }
         }
     }
 
