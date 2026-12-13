@@ -50,6 +50,9 @@ float timeDelay = 0.0f;
 float angle = 0.0f;
 float sinTheta = 0.0f;
 
+int lag;
+int index;
+
 //*****************************************************************************
 // the globals
 //*****************************************************************************
@@ -856,15 +859,14 @@ void compute_GCC_PHAT(float *X1, float *X2, float *gccOut) {
 }
 
 void computeAoA(void) {
-    int lag;
-    int index;
+    
 
     maxCorr = -1.0f;
 
     for (lag = -MAX_LAG; lag <= MAX_LAG; lag++) {
         index = (lag + RFFT_SIZE) % RFFT_SIZE;
 
-        if (reconstructed[index > maxCorr]) {
+        if (reconstructed[index] > maxCorr) {
             maxCorr = reconstructed[index];
             bestLag = lag;
         }
